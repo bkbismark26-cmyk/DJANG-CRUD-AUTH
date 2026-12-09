@@ -1,0 +1,14 @@
+{% extends "tasks/base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5">
+  <h1 class="display-5 fw-bold">Gestiona tus tareas</h1>
+  <p class="lead">Organiza tus pendientes, señala prioridades y consulta lo que ya terminaste.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-light" href="{% url 'tasks' %}">Ver mis pendientes</a>
+  {% else %}
+    <a class="btn btn-light" href="{% url 'signup' %}">Crear cuenta</a>
+    <a class="btn btn-outline-light" href="{% url 'signin' %}">Iniciar sesión</a>
+  {% endif %}
+</section>
+{% endblock %}

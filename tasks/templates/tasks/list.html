@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+{% block title %}{{ completed|yesno:"Tareas completadas,Tareas pendientes" }}{% endblock %}
+{% block content %}
+<h1>{{ completed|yesno:"Tareas completadas,Tareas pendientes" }}</h1>
+<p class="text-secondary">Cuenta de {{ user.get_username }}</p>
+{% for task in tasks %}
+  <article class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5"><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+        {% if task.important %}<span class="badge text-bg-warning">Importante</span>{% endif %}
+      </h2>
+      {% if task.description %}<p>{{ task.description|truncatechars:160 }}</p>{% endif %}
+      <small class="text-secondary">
+        {% if completed %}Completada {{ task.datecompleted|date:"d/m/Y H:i" }}
+        {% else %}Creada {{ task.created|date:"d/m/Y H:i" }}{% endif %}
+      </small>
+    </div>
+  </article>
+{% empty %}
+  <p>{{ completed|yesno:"Todavía no tienes tareas completadas.,Todavía no tienes tareas pendientes." }}</p>
+{% endfor %}
+{% endblock %}

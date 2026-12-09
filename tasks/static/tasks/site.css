@@ -1,0 +1,6 @@
+body { min-height: 100vh; background: #f4f6fa; }
+.narrow { max-width: 36rem; margin-inline: auto; }
+.hero { background: #173465; color: #fff; }
+.helptext { display: block; color: #475569; font-size: .875rem; }
+.errorlist { color: #a61b29; }
+.card { overflow-wrap: anywhere; }

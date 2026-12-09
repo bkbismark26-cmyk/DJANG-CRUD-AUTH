@@ -1,0 +1,15 @@
+{% extends "tasks/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="card narrow shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-4">{{ heading }}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn btn-primary" type="submit">{{ heading }}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
